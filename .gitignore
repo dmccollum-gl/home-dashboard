@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Environment / secrets
+.env
+*.env
+
+# Database & config
+*.db
+dashboard_config.json
+
+# Frontend build
+frontend/dist/
+frontend/node_modules/
+
+# Pi image builder output & cache
+pi/output/
+pi/.cache/
+
+# macOS
+.DS_Store

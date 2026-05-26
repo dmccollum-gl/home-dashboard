@@ -1,0 +1,35 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    volumes:
+      - dashboard-data:/data
+    environment:
+      - DB_PATH=/data/dashboard.db
+      - CONFIG_PATH=/data/dashboard_config.json
+
+  frontend:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - frontend-dist:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+
+  build-frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - frontend-dist:/app/dist
+    command: sh -c "npm ci && npm run build"
+    profiles:
+      - build
+
+volumes:
+  dashboard-data:
+  frontend-dist:
